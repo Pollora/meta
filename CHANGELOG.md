@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- A negative object id given to `WordPressMetaStore::delete()` or `replaceAll()` is now ignored: WordPress reads it as its absolute value and would have cleared the meta of another object. Needed by `php-stubs/wordpress-stubs` 7.2.0, which types the id of `delete_metadata()` as `int<0,max>`. The integration test of sanitization no longer relies on the content of a `<script>`, which WordPress 7.2 now drops from kses output.
 - Development only, nothing to do on a project: require the Patchwork commit that fixes directory iteration (antecedent/patchwork#235) until it is released, so a mutation score is not computed from broken test runs.
 
 ## [0.1.4] - 2026-11-26

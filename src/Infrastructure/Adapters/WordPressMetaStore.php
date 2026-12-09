@@ -32,6 +32,12 @@ final class WordPressMetaStore implements MetaStoreInterface
 
     public function replaceAll(MetaObjectType $objectType, int $objectId, string $key, array $values): void
     {
+        // WordPress takes the absolute value of the id: a negative one would clear the meta of
+        // another object, and zero is refused. Neither is an object, so there is nothing to replace.
+        if ($objectId <= 0) {
+            return;
+        }
+
         \delete_metadata($objectType->value, $objectId, \wp_slash($key));
 
         foreach ($values as $value) {
@@ -41,6 +47,11 @@ final class WordPressMetaStore implements MetaStoreInterface
 
     public function delete(MetaObjectType $objectType, int $objectId, string $key): void
     {
+        // See replaceAll(): WordPress would read a negative id as its absolute value.
+        if ($objectId <= 0) {
+            return;
+        }
+
         \delete_metadata($objectType->value, $objectId, \wp_slash($key));
     }
 }
