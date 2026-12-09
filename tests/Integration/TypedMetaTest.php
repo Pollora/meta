@@ -240,10 +240,12 @@ it('sanitizes what is stored with the callbacks it registered', function (): voi
     $id = typedMetaPost($this, 'event');
 
     update_post_meta($id, 'subtitle', '<b>Hello</b> <script>alert(1)</script>');
-    update_post_meta($id, 'summary', '<p>Kept</p><script>alert(1)</script>');
+    // An event handler on an allowed tag: kses drops the attribute and keeps the tag, in every
+    // WordPress version (since 7.2 it also drops the content of a <script>, which it kept before).
+    update_post_meta($id, 'summary', '<p>Kept</p><span onclick="alert(1)">Text</span>');
 
     expect(get_post_meta($id, 'subtitle', true))->toBe('Hello')
-        ->and(get_post_meta($id, 'summary', true))->toBe('<p>Kept</p>alert(1)');
+        ->and(get_post_meta($id, 'summary', true))->toBe('<p>Kept</p><span>Text</span>');
 });
 
 it('stores strings with quotes, backslashes and unicode, and arrays, as they were given', function (): void {
