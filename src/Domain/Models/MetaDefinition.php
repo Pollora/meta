@@ -56,7 +56,7 @@ final readonly class MetaDefinition
         public bool $revisions = false,
         public array $rules = [],
         public bool $single = true,
-        public ?MetaDefinition $items = null,
+        public ?self $items = null,
         public array $properties = [],
         public ?Control $control = null,
         public ?string $group = null,
@@ -129,7 +129,7 @@ final readonly class MetaDefinition
     /**
      * The item of an array.
      */
-    public function item(): MetaDefinition
+    public function item(): self
     {
         return $this->items ?? throw new LogicException(sprintf('The meta "%s" is not an array.', $this->key));
     }
